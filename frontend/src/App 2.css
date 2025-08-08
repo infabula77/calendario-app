@@ -1,0 +1,437 @@
+.app {
+  font-family: sans-serif;
+  display: flex;
+  height: 100vh;
+
+}
+
+.toggle-button {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 1.5rem;
+  z-index: 2;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+
+.content {
+  flex: 1;
+  width: 100%;
+  margin-left: 60px;
+  transition: margin-left 0.3s ease;
+  padding-left: 2rem;
+
+}
+
+.toggle-button.right {
+  right: 1rem;
+  left: auto;
+}
+
+/* Sidebar fissa e compatta */
+.main-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 60px;
+  background-color: #343a40;
+  color: white;
+
+  transition: width 0.3s ease;
+  z-index: 1000;
+}
+
+.main-sidebar:hover {
+  width: 220px;
+}
+
+.sidebar {
+  padding-top: 1rem;
+}
+
+.nav-sidebar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  width: 100%;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  color: white;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+  background-color: #495057;
+}
+
+.nav-icon {
+  margin-right: 1rem;
+  min-width: 20px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.brand-image {
+  width: 40px;
+}
+
+.brand-text {
+  margin-left: 10px;
+}
+
+/* Nascondi etichetta se sidebar è ristretta */
+.main-sidebar:not(:hover) .nav-label,
+.main-sidebar:not(:hover) .brand-text {
+  display: none;
+}
+
+/* Brand */
+.brand-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  padding: 0.5rem;
+  background-color: #23272b;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.main-sidebar:hover~.content {
+  margin-left: 220px;
+}
+
+.right-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 250px;
+  background: #f8f9fa;
+  height: 100%;
+  transition: transform 0.3s ease;
+  transform: translateX(100%);
+}
+
+.right-panel.open {
+  transform: translateX(0);
+}
+
+.right-panel {
+  width: 250px;
+  background-color: #444;
+  color: white;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+  transform: translateX(100%);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.right-panel.open {
+  transform: translateX(0);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  margin-left: -2rem;
+
+  background: #f2f2f2;
+  border-bottom: 1px solid #ccc;
+  padding: 20px 70px;
+}
+
+.cal_entry {
+  background-color: white;
+  ;
+}
+
+.cal_entry.fuori_calendario {
+  background-color: #f9f9f9;
+}
+
+.cal_entry.fuori_calendario .cal_header {
+  color: rgb(99, 97, 97);
+}
+
+.cal_entry.festivo .day {
+  color: red;
+  ;
+}
+
+.card {
+  position: relative;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 0 solid rgba(0, 0, 0, .125);
+  border-radius: .25rem;
+  border: 1px solid silver;
+  padding: 5px;
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, .125);
+  padding: .75rem 1.25rem;
+  position: relative;
+  border-top-left-radius: .25rem;
+  border-top-right-radius: .25rem;
+}
+
+.entry {
+
+  display: flex;
+  grid-column: 1;
+  border: 1px solid silver;
+  margin: 5px;
+  border-radius: 3px;
+  padding: 5px;
+  ;
+  font-weight: 400;
+  font-size: 0.6rem;
+}
+
+.cal_entry.oggi {
+  background-color: #f4f4f4 !important;
+}
+
+.header-entry {
+  padding: 3px;
+  margin: 0 -5px;
+  border-bottom: 1px solid silver;
+}
+
+.icona_header_entry:after {
+  font-family: "FontAwesome";
+  margin-right: 3px;
+}
+
+.icona_header_entry.sp_approved:after {
+  content: "\f10c";
+  font-weight: 100;
+  font-family: "FontAwesome";
+  display: inline-block;
+  border-right: 1px solid silver;
+  padding-right: 3px;
+  margin-right: 3px;
+}
+
+.button {
+  cursor: pointer;
+}
+
+
+/* Instagram Story */
+.instagram_story .icona_header_entry.sp_instagram_story:after {
+  content: "\f1ce";
+  color: #C13584;
+  /* Instagram pink */
+}
+
+/* Facebook */
+.facebook .icona_header_entry.sp_facebook:after {
+  content: "\f082";
+  font-family: "FontAwesome";
+  color: #1877F2;
+  /* Facebook blue */
+}
+
+/* Instagram */
+.instagram .icona_header_entry.sp_instagram:after {
+  content: "\e055";
+  font-family: "FontAwesome";
+  color: #E1306C;
+  /* Instagram gradient pink */
+}
+
+/* LinkedIn */
+.linkedin .icona_header_entry.sp_linkedin:after {
+  content: "\f08c";
+  font-family: "FontAwesome";
+  color: #0A66C2;
+  /* LinkedIn blue */
+}
+
+/* YouTube */
+.youtube .icona_header_entry.sp_youtube:after {
+  content: "\f167";
+  font-family: "FontAwesome";
+  color: #FF0000;
+  /* YouTube red */
+}
+
+/* Website */
+.website .icona_header_entry.sp_website:after {
+  content: "\f390";
+  color: #008CBA;
+  /* Generic website color, blue */
+}
+
+/* Approved */
+.approved .icona_header_entry.sp_approved:after {
+  content: "\f058";
+  color: #28A745;
+  /* Green for approved */
+}
+
+.fa-square-facebook.color {
+  color: #1877F2;
+  /* Facebook blue */
+}
+
+.fa-square-instagram.color {
+  color: #E1306C;
+  /* Facebook blue */
+}
+
+.fa-circle-notch.color {
+  color: #C13584;
+  /* Facebook blue */
+}
+
+.fa-linkedin.color {
+  color: #0A66C2;
+  /* Facebook blue */
+}
+
+.fa-youtube.color {
+  color: #FF0000;
+  /* Facebook blue */
+}
+
+.fa-desktop.color {
+  color: #008CBA;
+  /* Facebook blue */
+}
+
+.btn {
+  background-color: #0A66C2;
+  border-radius: 5px;
+  border: 1px solid white;
+  color: white;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #03315f;
+}
+
+.bt-group .btn {
+  margin: 0;
+  border-radius: 0;
+
+}
+
+.bt-group .btn:first-child {
+  border-bottom-left-radius: 5px;
+  border-top-left-radius: 5px;
+  border-right: none;
+
+}
+
+.bt-group .btn:last-child {
+  border-bottom-right-radius: 5px;
+  border-top-right-radius: 5px;
+  border-left: none;
+
+}
+
+.bt-group {}
+
+.entry .carosello {
+  display: block;
+  position: relative;
+  height: 102px;
+  overflow: hidden;
+  margin: 0 -5px;
+}
+
+.entry .carosello .post-thumb {
+  height: 100px;
+  border-top: 1px solid rgb(228, 228, 228);
+  border-bottom: 1px solid rgb(228, 228, 228);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+
+}
+
+.navigator {
+  position: absolute;
+  z-index: 500;
+  top: 3px;
+  left: 3px;
+}
+
+.nav-dot {
+  border: 1px solid black;
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: 3px;
+  position: relative;
+  margin-top: -10px;
+}
+
+.nav-dot.selezionato {
+  border: 1px solid white;
+  background-color: black;
+}
+
+.tab-container {
+  border-bottom: 1px solid silver;
+  margin: 15px -2rem 30px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  height: 25px;
+}
+
+.tab-container .tab {
+  border: 1px solid silver;
+  margin: 10px 0 -10px;
+  height: 30px;
+  padding: 10px 10px 10px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: silver;
+  cursor: pointer;
+  
+}
+.tab-container .tab:hover{
+  color: #343a40;
+}
+.tab-container .tab.attiva {
+  border-bottom: 1px solid rgb(255, 255, 255);
+  color: #008CBA;
+  
+}
+.tab-container .tab.attiva:hover{
+  color: #03315f;
+}

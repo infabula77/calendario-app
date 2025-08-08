@@ -1,0 +1,43 @@
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:0;
+}
+
+.day {
+    text-align: right;
+    cursor: pointer;
+    font-weight: bold;;
+    
+}
+
+.day:hover {
+    
+}
+
+.label {
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+    text-align: center;
+    cursor: default;
+    color: #333;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding:5px 0;
+    border: 1px solid silver;
+    border-bottom: none;
+}
+
+.cal_entry {
+    border-top: solid 1px silver;
+    border-left: solid 1px silver;
+}
+.cal_entry:nth-child(7n){
+    border-right: solid 1px silver;
+}
+.cal_entry.ultima_riga{border-bottom: solid 1px silver;}
+.cal_header {
+    font-size: 0.7rem;
+    background-color: #eee;
+}
